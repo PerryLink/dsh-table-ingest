@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-table-ingest-hero-en-dark.webp">
-  <img src="docs/assets/dsh-table-ingest-hero-en-light.webp" width="100%" alt="Hero de dsh-table-ingest: a la izquierda el nombre del plugin, dos frases de valor y los cinco formatos docx/xlsx/xlsm/csv/tsv; a la derecha una baraja de tres tablas candidatas, la tabla 0 seleccionada abierta en tres columnas y cuatro filas — Review item, Score, Criteria — con confianza medium; el pie indica dos tablas del mismo encabezado fusionadas y warnings 3, y abajo tableJson y ok:true">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-light.webp" width="100%" alt="Hero de dsh-table-ingest: a la izquierda el nombre del plugin, dos frases de valor y los cinco formatos docx/xlsx/xlsm/csv/tsv; a la derecha una baraja de tres tablas candidatas, la tabla 0 seleccionada abierta en tres columnas y cuatro filas — Review item, Score, Criteria — con confianza medium; el pie indica dos tablas del mismo encabezado fusionadas y warnings 3, y abajo tableJson y ok:true">
 </picture>
 
 # dsh-table-ingest
@@ -45,11 +45,11 @@ No emite ningún juicio de negocio: no decide si un documento cumple, no atribuy
 - **Qué devuelve**: el JSON de tabla, los nombres de columna y el tamaño con un nivel de confianza, y una tabla de vista previa para el ojo humano; cuando no encuentra tabla, la lista de candidatas y el motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-table-ingest-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="Estructura de dsh-table-ingest: un docx con dos tablas del mismo encabezado entra en los lectores de formato; el marcador de candidatas las ordena y la guarda de selección baja a la puerta ámbar ok:false cuando top1−top2 es menor que 20 y no hay acierto de expectedColumns, devolviendo candidates[] y error; si no, la tabla elegida se puntúa para encabezado en las seis primeras filas, obtiene una confianza y sale por la puerta verde ok:true con tableJson, vista previa y warnings">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="Estructura de dsh-table-ingest: un docx con dos tablas del mismo encabezado entra en los lectores de formato; el marcador de candidatas las ordena y la guarda de selección baja a la puerta ámbar ok:false cuando top1−top2 es menor que 20 y no hay acierto de expectedColumns, devolviendo candidates[] y error; si no, la tabla elegida se puntúa para encabezado en las seis primeras filas, obtiene una confianza y sale por la puerta verde ok:true con tableJson, vista previa y warnings">
 </picture>
 
-![dsh-table-ingest: ejecución real de terminal](docs/assets/dsh-table-ingest-demo.gif)
+![dsh-table-ingest: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

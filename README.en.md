@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-table-ingest-hero-en-dark.webp">
-  <img src="docs/assets/dsh-table-ingest-hero-en-light.webp" width="100%" alt="dsh-table-ingest hero: on the left the plugin name, two value lines and the five formats docx/xlsx/xlsm/csv/tsv; on the right a deck of three candidate tables, the selected table 0 opened to three columns and four rows — Review item, Score, Criteria — with confidence medium; the footer records two same-header tables merged and warnings 3, and the bottom shows tableJson and ok:true">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-light.webp" width="100%" alt="dsh-table-ingest hero: on the left the plugin name, two value lines and the five formats docx/xlsx/xlsm/csv/tsv; on the right a deck of three candidate tables, the selected table 0 opened to three columns and four rows — Review item, Score, Criteria — with confidence medium; the footer records two same-header tables merged and warnings 3, and the bottom shows tableJson and ok:true">
 </picture>
 
 # dsh-table-ingest
@@ -47,8 +47,8 @@ It performs no business judgement: it does not decide whether a document is comp
 - **What it gives back**: table JSON, column names and size with a confidence level, and a preview table for a human eye; when it cannot find a table, the candidate list and the reason.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-table-ingest-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="dsh-table-ingest structure: a docx with two same-header tables enters the format readers; the candidate scoreboard ranks them, and the selection guard drops to the amber ok:false door when top1−top2 is under 20 with no expectedColumns alias hit, returning candidates[] and error; otherwise the chosen table is scored for a header over the first six rows, gets a confidence, and exits through the green ok:true door with tableJson, preview and warnings">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="dsh-table-ingest structure: a docx with two same-header tables enters the format readers; the candidate scoreboard ranks them, and the selection guard drops to the amber ok:false door when top1−top2 is under 20 with no expectedColumns alias hit, returning candidates[] and error; otherwise the chosen table is scored for a header over the first six rows, gets a confidence, and exits through the green ok:true door with tableJson, preview and warnings">
 </picture>
 
 ## Three-step setup
@@ -137,7 +137,7 @@ The chosen table is emitted in the same shape `parseTable` accepts, so a checker
 
 ### Examples
 
-![dsh-table-ingest: real terminal run](docs/assets/dsh-table-ingest-demo.gif)
+![dsh-table-ingest: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

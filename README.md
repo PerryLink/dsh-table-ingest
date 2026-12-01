@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-table-ingest-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-table-ingest-hero-zh-light.webp" width="100%" alt="dsh-table-ingest 配图：左列是插件名、两行价值句和 docx/xlsx/xlsm/csv/tsv 五种格式；右侧是三张候选表叠成一叠，选中的第 0 张展开为 3 列 4 行——评审因素、分值、评分标准——置信度 medium，页脚注明两张同表头表已合并、warnings 3，底部是 tableJson 与 ok:true">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-zh-light.webp" width="100%" alt="dsh-table-ingest 配图：左列是插件名、两行价值句和 docx/xlsx/xlsm/csv/tsv 五种格式；右侧是三张候选表叠成一叠，选中的第 0 张展开为 3 列 4 行——评审因素、分值、评分标准——置信度 medium，页脚注明两张同表头表已合并、warnings 3，底部是 tableJson 与 ok:true">
 </picture>
 
 # dsh-table-ingest
@@ -38,7 +38,7 @@ dsh plugin --profile <name> add dsh-table-ingest
 
 ## 它是什么
 
-![dsh-table-ingest 真实终端运行](docs/assets/dsh-table-ingest-demo.gif)
+![dsh-table-ingest 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -51,8 +51,8 @@ dsh plugin --profile <name> add dsh-table-ingest
 - **它交什么**：表格 JSON、带置信度的列名与规模、一张给人眼确认的预览表；抽不出表时给出候选清单与原因。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-table-ingest-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="dsh-table-ingest 结构图：左侧一份 docx 的两张同表头表进入格式读取器；中间候选记分台按分数排序，选表守卫在 top1−top2 小于 20 且没有命中期望列名时直落到 ok:false 出口，返回候选清单与 error；右侧对选定表在前六行判定表头并给出置信度，随后进入 ok:true 出口，交出 tableJson、预览与 warnings">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="dsh-table-ingest 结构图：左侧一份 docx 的两张同表头表进入格式读取器；中间候选记分台按分数排序，选表守卫在 top1−top2 小于 20 且没有命中期望列名时直落到 ok:false 出口，返回候选清单与 error；右侧对选定表在前六行判定表头并给出置信度，随后进入 ok:true 出口，交出 tableJson、预览与 warnings">
 </picture>
 
 ## 三步上手
