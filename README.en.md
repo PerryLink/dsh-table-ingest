@@ -7,13 +7,13 @@
 
 # dsh-table-ingest
 
-Current version `0.2.8`.
+Current version `0.2.9`.
 
 **Turn docx, xlsx and csv files into the table JSON a rule checker can consume — and say which table it picked, and whether it is sure.**
 
 A structural converter for DeepSeek Harness: several tables in one Word file, merged cells, a title row above the header — it reads all of that into column names, rows and a confidence level, and when it cannot, it says so instead of guessing.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

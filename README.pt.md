@@ -11,7 +11,7 @@
 
 Um conversor estrutural para o DeepSeek Harness: várias tabelas no mesmo Word, células mescladas, uma linha de título acima do cabeçalho — tudo isso vira nomes de coluna, linhas e um nível de confiança; e quando não consegue, ele diz, em vez de adivinhar.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
