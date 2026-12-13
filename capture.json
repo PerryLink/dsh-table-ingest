@@ -16,5 +16,54 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-table-ingest-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": false,
+      "input": "samples/quickstart/input/B-tender-multi-table.docx",
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:41:29.925Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-table-ingest-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-table-ingest-20261213/session.v4.jsonl",
+      "tool": "table_ingest",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/spec-dsh-table-ingest.json",
+      "session_builder": "make-session.mjs (validated through the shipped v4 reader restoreReleasedV4Artifact) then build-sessions.mjs into an isolated DSH_HOME",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-table-ingest-20261213 table_ingest 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-table-ingest-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-table-ingest.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"table_ingest\"]",
+        "card_state_ok": "[data-tool=\"table_ingest\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"table_ingest\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "locator([data-tool=\"table_ingest\"]) count == 1",
+        "card data-state == \"ok\"",
+        "card innerText contains \"table_ingest\"",
+        "card innerText contains \"samples/quickstart/input/B-tender-multi-table.docx\"",
+        "card innerText contains \"# 表格摄取\"",
+        "card innerText contains \"置信度：medium\"",
+        "card innerText contains \"规模：4 行 × 3 列\"",
+        "card innerText contains \"列名：评审因素 | 分值 | 评分标准\"",
+        "card innerText contains \"## 预览\"",
+        "card innerText contains \"与第 2 张表表头相同，已按跨页续表合并\"",
+        "session fixture carries 1 tool/result text(s) byte-identical to tool.output.render()",
+        "0 page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "ca13f7d1611db8188fc6e332393469058623d5e293d7d82ce24cf6a9f2784488",
+      "image_bytes": 118751,
+      "session_fixture_sha256": "6d6c60704fe0b1586a0fcfdb3fc1965b09d7d5aee4dc17155f4eab5062b225c6",
+      "spec_sha256": "a9acddc71f356a9b12b17491e752a997cd3ea8a693be8f6750e44fd9c3bf6699",
+      "alt": "dsh-table-ingest real tool-result card: the table_ingest call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine table-ingest report (one candidate table found in the docx, table 0 selected, medium confidence, 4 rows × 3 columns, with the cross-page continuation warnings)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>table_ingest</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/B-tender-multi-table.docx</code> and the output is the tool's genuine table-ingest report (one candidate table found in the docx, table 0 selected, medium confidence, 4 rows × 3 columns, with the cross-page continuation warnings). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-table-ingest-tool-card-2026-12-13.png"
 }

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-zh-light.webp" width="100%" alt="dsh-table-ingest 配图：左列是插件名、两行价值句和 docx/xlsx/xlsm/csv/tsv 五种格式；右侧是三张候选表叠成一叠，选中的第 0 张展开为 3 列 4 行——评审因素、分值、评分标准——置信度 medium，页脚注明两张同表头表已合并、warnings 3，底部是 tableJson 与 ok:true">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-tool-card-2026-12-13.png" width="100%" alt="dsh-table-ingest 真实工具结果卡片：DeepSeek Harness Web UI 中 table_ingest 工具调用展开后的输入参数与工具真实返回的表格摄取报告（docx 抽到 1 张候选表、选定第 0 张、置信度 medium、4 行 × 3 列，含跨页续表合并 warning）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>table_ingest</code> 工具结果的真实渲染——输入为仓自带样例 <code>samples/quickstart/input/B-tender-multi-table.docx</code>，输出是工具真实返回的表格摄取报告（docx 抽到 1 张候选表、选定第 0 张、置信度 medium、4 行 × 3 列，含跨页续表合并 warning）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-table-ingest
 
-当前版本 `0.2.11`。
+当前版本 `0.2.13`。
 
 **把 docx、xlsx、csv 转成规则检查器能直接吃的表格 JSON——并且说清它抽的是哪张表、对不对。**
 
@@ -388,7 +387,7 @@ node samples/quickstart/run.mjs --check   # 与 expected/result.json 比对
 | `samples/quickstart/` | 可复跑的样例与金标输出 |
 | `docs/assets/` | 配图与终端输出示意渲染 |
 
-README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画、flow-v5 结构图用手写 SVG 画——可重复执行：`python scripts/gen-readme-assets.py`。旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5（各含深浅双版）。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-table-ingest-tool-card-2026-12-13.png`：`table_ingest` 在仓自带样例 `samples/quickstart/input/B-tender-multi-table.docx` 上真实运行（本地执行 `tool.execute()` 与 `tool.output.render()`，与 `samples/quickstart/run.mjs` 同一条构造路径），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，深浅双版，可重复执行）；旧的 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `ingest`, `docx`, `xlsx`, `csv`, `table`
 

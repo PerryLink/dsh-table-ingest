@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-light.webp" width="100%" alt="Hero do dsh-table-ingest: à esquerda o nome do plugin, duas frases de valor e os cinco formatos docx/xlsx/xlsm/csv/tsv; à direita um baralho de três tabelas candidatas, a tabela 0 selecionada aberta em três colunas e quatro linhas — Review item, Score, Criteria — com confiança medium; o rodapé registra duas tabelas do mesmo cabeçalho mescladas e warnings 3, e abaixo tableJson e ok:true">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-table-ingest: a chamada table_ingest expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de ingestão de tabelas (uma tabela candidata no docx, tabela 0 selecionada, confiança medium, 4 linhas × 3 colunas, com os avisos de continuação entre páginas)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>table_ingest</code> — a entrada é a amostra incluída no repositório <code>samples/quickstart/input/B-tender-multi-table.docx</code> e a saída é o relatório de ingestão de tabelas (uma tabela candidata no docx, tabela 0 selecionada, confiança medium, 4 linhas × 3 colunas, com os avisos de continuação entre páginas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-table-ingest
 
@@ -384,7 +383,7 @@ Estrutura de diretórios:
 | `samples/quickstart/` | Amostra reexecutável e sua saída de referência |
 | `docs/assets/` | Imagens e a saída real de terminal |
 
-As imagens do README são geradas por programa por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow e o diagrama de estrutura flow-v5 como SVG escrito à mão — e podem ser reexecutadas: `python scripts/gen-readme-assets.py`. O diagrama e a demo de versão única continuam em `docs/assets/` para links externos; os README referenciam apenas o novo hero e o flow-v5, cada um em claro e escuro.
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-table-ingest-tool-card-2026-12-13.png`: `table_ingest` foi executada de verdade sobre a amostra incluída no repositório `samples/quickstart/input/B-tender-multi-table.docx` (execução local de `tool.execute()` + `tool.output.render()`, o mesmo caminho de construção de `samples/quickstart/run.mjs`); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). O diagrama de estrutura continua a ser gerado por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito à mão, claro e escuro, pode ser executado de novo); os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `ingest`, `docx`, `xlsx`, `csv`, `table`
 

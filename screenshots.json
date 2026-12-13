@@ -12,5 +12,43 @@
     "alt": "Animated dsh-table-ingest terminal session",
     "caption": "Illustrative mockup: The same `pnpm test` run — 25/25 tests passed — assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-table-ingest-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-table-ingest real tool-result card: the table_ingest call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine table-ingest report (one candidate table found in the docx, table 0 selected, medium confidence, 4 rows × 3 columns, with the cross-page continuation warnings)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>table_ingest</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/B-tender-multi-table.docx</code> and the output is the tool's genuine table-ingest report (one candidate table found in the docx, table 0 selected, medium confidence, 4 rows × 3 columns, with the cross-page continuation warnings). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "input_constructed": false,
+    "input": "samples/quickstart/input/B-tender-multi-table.docx",
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:41:29.925Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-table-ingest-20261213/session.v4.jsonl",
+    "session_id": "toolview-table-ingest-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-table-ingest-20261213 table_ingest 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-table-ingest-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-table-ingest.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"table_ingest\"]",
+      "card_state_ok": "[data-tool=\"table_ingest\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"table_ingest\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"table_ingest\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"table_ingest\"",
+      "card innerText contains \"samples/quickstart/input/B-tender-multi-table.docx\"",
+      "card innerText contains \"# 表格摄取\"",
+      "card innerText contains \"置信度：medium\"",
+      "card innerText contains \"规模：4 行 × 3 列\"",
+      "card innerText contains \"列名：评审因素 | 分值 | 评分标准\"",
+      "card innerText contains \"## 预览\"",
+      "card innerText contains \"与第 2 张表表头相同，已按跨页续表合并\"",
+      "session fixture carries 1 tool/result text(s) byte-identical to tool.output.render()",
+      "0 page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "ca13f7d1611db8188fc6e332393469058623d5e293d7d82ce24cf6a9f2784488",
+    "image_bytes": 118751
   }
 ]

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-hero-en-light.webp" width="100%" alt="dsh-table-ingest हीरो: बाईं ओर प्लगइन का नाम, दो मूल्य-पंक्तियाँ और पाँच प्रारूप docx/xlsx/xlsm/csv/tsv; दाईं ओर तीन उम्मीदवार तालिकाओं का ढेर, चुनी गई तालिका 0 तीन स्तंभों और चार पंक्तियों में खुली — Review item, Score, Criteria — confidence medium; पाद में दो समान-शीर्षक तालिकाएँ मर्ज और warnings 3, नीचे tableJson और ok:true">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-tool-card-2026-12-13.png" width="100%" alt="dsh-table-ingest का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में table_ingest कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और तालिका-इनजेस्ट रिपोर्ट (docx में 1 उम्मीदवार तालिका, तालिका 0 चयनित, medium विश्वास, 4 पंक्तियाँ × 3 स्तंभ, पृष्ठ-पार निरंतरता चेतावनियों सहित)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>table_ingest</code> टूल-परिणाम का Web UI रेंडर — इनपुट रेपो में शामिल नमूना <code>samples/quickstart/input/B-tender-multi-table.docx</code> है और आउटपुट तालिका-इनजेस्ट रिपोर्ट (docx में 1 उम्मीदवार तालिका, तालिका 0 चयनित, medium विश्वास, 4 पंक्तियाँ × 3 स्तंभ, पृष्ठ-पार निरंतरता चेतावनियों सहित)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-table-ingest
 
@@ -384,7 +383,7 @@ node samples/quickstart/run.mjs --check   # expected/result.json से तु�
 | `samples/quickstart/` | दोबारा चलाने योग्य नमूना और उसका संदर्भ आउटपुट |
 | `docs/assets/` | चित्र और वास्तविक टर्मिनल आउटपुट |
 
-README के चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनते हैं — hero बैनर Pillow से और flow-v5 संरचना चित्र हाथ से लिखे SVG से — और दोबारा चलाए जा सकते हैं: `python scripts/gen-readme-assets.py`। पुराना एक-संस्करण आरेख और डेमो बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं; README केवल नए hero और flow-v5 को संदर्भित करते हैं, दोनों हल्के और गहरे रूप में।
+README का hero अब **वास्तविक टूल-परिणाम कार्ड स्क्रीनशॉट** है, `docs/assets/dsh-table-ingest-tool-card-2026-12-13.png`: `table_ingest` रेपो में शामिल नमूने `samples/quickstart/input/B-tender-multi-table.docx` पर वास्तव में चलाया गया (`tool.execute()` + `tool.output.render()` का स्थानीय निष्पादन, `samples/quickstart/run.mjs` वाला ही निर्माण-पथ); इसका आउटपुट `make-session.mjs` से होस्ट-सत्यापित v4 सत्र fixture बना, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। संरचना आरेख अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनता है (हाथ से लिखा SVG, हल्का/गहरा, दोबारा चलाया जा सकता है); पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `ingest`, `docx`, `xlsx`, `csv`, `table`
 
