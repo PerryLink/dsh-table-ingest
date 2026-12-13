@@ -6,6 +6,8 @@
 
 # dsh-table-ingest
 
+Versión actual `0.2.13`.
+
 **Convierte docx, xlsx y csv en el JSON de tabla que un verificador de reglas puede consumir, y dice qué tabla eligió y si está seguro.**
 
 Un conversor estructural para DeepSeek Harness: varias tablas en un mismo Word, celdas combinadas, una fila de título encima del encabezado — todo eso se lee como nombres de columna, filas y un nivel de confianza; y cuando no puede, lo dice en lugar de adivinar.
