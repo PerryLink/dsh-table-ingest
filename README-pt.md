@@ -49,9 +49,9 @@ Não emite julgamento de negócio: não decide se um documento cumpre, não atri
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-table-ingest: um docx com duas tabelas do mesmo cabeçalho entra nos leitores de formato; o placar de candidatas as ordena e a guarda de seleção desce para a porta âmbar ok:false quando top1−top2 é menor que 20 e não há acerto de expectedColumns, devolvendo candidates[] e error; caso contrário, a tabela escolhida é pontuada para cabeçalho nas seis primeiras linhas, recebe uma confiança e sai pela porta verde ok:true com tableJson, prévia e warnings">
 </picture>
 
-![dsh-table-ingest: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
+![dsh-table-ingest: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 

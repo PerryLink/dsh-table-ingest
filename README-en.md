@@ -7,7 +7,7 @@
 
 # dsh-table-ingest
 
-Current version `0.2.10`.
+Current version `0.2.11`.
 
 **Turn docx, xlsx and csv files into the table JSON a rule checker can consume — and say which table it picked, and whether it is sure.**
 
@@ -137,9 +137,9 @@ The chosen table is emitted in the same shape `parseTable` accepts, so a checker
 
 ### Examples
 
-![dsh-table-ingest: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
+![dsh-table-ingest: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
@@ -384,7 +384,7 @@ Directory layout:
 | `rules/table-ingest.yaml` | The empty rule pack (structural convention, see "The rule pack is empty") |
 | `tests/` | vitest: contract, boundary semantics, ZIP ceilings; `fixtures/` holds real synthetic docx/xlsx/csv files |
 | `samples/quickstart/` | A re-runnable sample and its gold output |
-| `docs/assets/` | Images and the real terminal output |
+| `docs/assets/` | Images and the illustrative terminal-output render |
 
 The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banner with Pillow, the flow-v5 structure diagram as hand-written SVG — and are safe to re-run: `python scripts/gen-readme-assets.py`. The older single-skin diagram and demo stay in `docs/assets/` for external deep links; the READMEs reference only the new hero and flow-v5, each in light and dark.
 

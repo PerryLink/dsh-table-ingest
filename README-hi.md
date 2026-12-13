@@ -49,9 +49,9 @@ dsh plugin --profile <name> add dsh-table-ingest
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-flow-v5-light.svg" width="100%" alt="dsh-table-ingest की संरचना: दो समान-शीर्षक तालिकाओं वाला docx प्रारूप पाठकों में जाता है; उम्मीदवार स्कोरबोर्ड उन्हें क्रमबद्ध करता है, और चयन-गार्ड तब अंबर ok:false द्वार पर जाता है जब top1−top2 20 से कम हो और कोई expectedColumns हिट न हो, जिससे candidates[] और error लौटते हैं; अन्यथा चुनी गई तालिका पहली छह पंक्तियों में शीर्षक के लिए स्कोर होती है, confidence पाती है, और हरे ok:true द्वार से tableJson, preview और warnings के साथ निकलती है">
 </picture>
 
-![dsh-table-ingest का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
+![dsh-table-ingest का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

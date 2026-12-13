@@ -7,7 +7,7 @@
 
 # dsh-table-ingest
 
-当前版本 `0.2.10`。
+当前版本 `0.2.11`。
 
 **把 docx、xlsx、csv 转成规则检查器能直接吃的表格 JSON——并且说清它抽的是哪张表、对不对。**
 
@@ -38,9 +38,9 @@ dsh plugin --profile <name> add dsh-table-ingest
 
 ## 它是什么
 
-![dsh-table-ingest 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
+![dsh-table-ingest 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-table-ingest/main/docs/assets/dsh-table-ingest-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-table-ingest` 把 `.docx`、`.xlsx`、`.xlsm`、`.csv`、`.tsv` 文件转成本族规则检查器能吃的表格 JSON。检查器只能读它认得出的表；而职场里的真实文档多是带多张表、合并单元格、表头之上还有标题行的 Word。这个包就是那一步转换——更重要的是，**转不出来时它会说，而不是猜**。
 
@@ -386,7 +386,7 @@ node samples/quickstart/run.mjs --check   # 与 expected/result.json 比对
 | `rules/table-ingest.yaml` | 空规则包（结构约定，见「规则库为空」） |
 | `tests/` | vitest：契约、边界语义、ZIP 上限，`fixtures/` 为真实的合成 docx/xlsx/csv |
 | `samples/quickstart/` | 可复跑的样例与金标输出 |
-| `docs/assets/` | 配图与真实终端输出 |
+| `docs/assets/` | 配图与终端输出示意渲染 |
 
 README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画、flow-v5 结构图用手写 SVG 画——可重复执行：`python scripts/gen-readme-assets.py`。旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5（各含深浅双版）。
 
