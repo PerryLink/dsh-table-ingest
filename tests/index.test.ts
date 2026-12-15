@@ -10,11 +10,14 @@
  */
 
 import { readFileSync } from 'node:fs'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ingestToTable } from '../src/ingest/ingest.ts'
 import { readWorkbook } from '../src/ingest/xlsx.ts'
 import { buildView } from '../src/view.ts'
+import { apply } from '../src/index.ts'
 
 const HERE = import.meta.dirname
 const fixture = (name: string): Buffer => readFileSync(join(HERE, 'fixtures', name))
@@ -159,7 +162,10 @@ describe('xlsx ingest', () => {
   it('lets tableIndex pick a later sheet', () => {
     const result = ingestToTable(fixture('H-ledger.xlsx'), 'H-ledger.xlsx', { tableIndex: 1 })
     expect(result.ok).toBe(true)
-    expect(result.table?.columns).toEqual(['合计'])
+    // The second sheet is a two-row note (合计 / 说明), not a table with a
+    // header: synthetic headers are 列1..列N and both rows stay as data.
+    expect(result.table?.columns).toEqual(['列1'])
+    expect(result.table?.rows).toHaveLength(2)
   })
 })
 
@@ -181,5 +187,125 @@ describe('csv ingest', () => {
 
   it('rejects an empty file rather than emitting an empty table', () => {
     expect(() => ingestToTable(Buffer.from('', 'utf8'), 'empty.csv')).toThrow()
+  })
+
+  it('emits synthetic column names and keeps every row when no header is detected', () => {
+    const result = ingestToTable(Buffer.from('alpha,beta\nfoo,bar\n', 'utf8'), 'no-header.csv')
+    expect(result.ok).toBe(true)
+    expect(result.table?.columns).toEqual(['列1', '列2'])
+    expect(result.table?.rows).toEqual([
+      { 列1: 'alpha', 列2: 'beta' },
+      { 列1: 'foo', 列2: 'bar' },
+    ])
+  })
+
+  it('does not consume a numeric-only table as a header row', () => {
+    const result = ingestToTable(Buffer.from('1,2,3\n4,5,6\n7,8,9\n', 'utf8'), 'numbers.csv')
+    expect(result.table?.columns).toEqual(['列1', '列2', '列3'])
+    expect(result.table?.rows).toHaveLength(3)
+  })
+
+  it('keeps a named column whose data cells are all empty', () => {
+    const result = ingestToTable(Buffer.from('序号,名称,备注\n1,A,\n2,B,\n', 'utf8'), 'named-empty.csv')
+    expect(result.table?.columns).toEqual(['序号', '名称', '备注'])
+    expect(result.table?.rows[0]?.['备注']).toBe('')
+  })
+
+  it('accepts TSV via the same ingest path', () => {
+    const result = ingestToTable(Buffer.from('a\tb\n1\t2\n', 'utf8'), 'table.tsv')
+    expect(result.ok).toBe(true)
+    expect(result.table?.columns).toEqual(['a', 'b'])
+    expect(result.table?.rows[0]).toEqual({ a: '1', b: '2' })
+  })
+
+  it('honours headerScanRows from the plugin config', () => {
+    const csv = Buffer.from('title\n\n序号,名称\n1,A\n', 'utf8')
+    const beyond = ingestToTable(csv, 'late-header.csv')
+    const scanned = ingestToTable(csv, 'late-header.csv', { headerScanRows: 10 })
+    expect(beyond.ok).toBe(true)
+    expect(scanned.ok).toBe(true)
+    expect(scanned.table?.columns).toEqual(['序号', '名称'])
+  })
+})
+
+describe('tool arguments', () => {
+  it('treats headerRow as 1-based', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'table-ingest-'))
+    try {
+      const file = join(dir, 'numeric.csv')
+      await writeFile(file, '1,2,3\n4,5,6\n7,8,9\n', 'utf8')
+      let captured: any
+      const ctx = {
+        tools: {
+          register: (tool: any) => {
+            captured = tool
+            return () => {}
+          },
+        },
+      }
+      apply(ctx as never, { timeoutMs: 60_000, headerScanRows: 6, previewRows: 10 })
+      const result = await captured.execute(
+        { file, headerRow: 1 },
+        { signal: AbortSignal.timeout(10_000) },
+      )
+      expect(result.columns).toEqual(['1', '2', '3'])
+      expect(result.rowCount).toBe(2)
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+})
+
+function storedXlsx(sheetXml: string): Buffer {
+  const files: Record<string, string> = {
+    'xl/workbook.xml': '<workbook><sheets><sheet name="S" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels': '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>',
+    'xl/worksheets/sheet1.xml': `<worksheet><sheetData>${sheetXml}</sheetData></worksheet>`,
+  }
+  const locals: Buffer[] = []
+  const centrals: Buffer[] = []
+  let offset = 0
+  for (const [name, text] of Object.entries(files)) {
+    const nameBuf = Buffer.from(name)
+    const data = Buffer.from(text)
+    const local = Buffer.alloc(30)
+    local.writeUInt32LE(0x04034b50, 0)
+    local.writeUInt32LE(20, 4)
+    local.writeUInt32LE(data.length, 18)
+    local.writeUInt32LE(data.length, 22)
+    local.writeUInt16LE(nameBuf.length, 26)
+    locals.push(local, nameBuf, data)
+    const central = Buffer.alloc(46)
+    central.writeUInt32LE(0x02014b50, 0)
+    central.writeUInt16LE(20, 4)
+    central.writeUInt16LE(20, 6)
+    central.writeUInt32LE(data.length, 20)
+    central.writeUInt32LE(data.length, 24)
+    central.writeUInt16LE(nameBuf.length, 28)
+    central.writeUInt32LE(offset, 42)
+    centrals.push(central, nameBuf)
+    offset += 30 + nameBuf.length + data.length
+  }
+  const directory = Buffer.concat(centrals)
+  const end = Buffer.alloc(22)
+  end.writeUInt32LE(0x06054b50, 0)
+  end.writeUInt16LE(Object.keys(files).length, 8)
+  end.writeUInt16LE(Object.keys(files).length, 10)
+  end.writeUInt32LE(directory.length, 12)
+  end.writeUInt32LE(offset, 16)
+  return Buffer.concat([...locals, directory, end])
+}
+
+describe('xlsx safety bounds and header collisions', () => {
+  it('rejects a worksheet row beyond the Excel limit', () => {
+    expect(() => readWorkbook(storedXlsx('<row r="999999999"><c r="A1"><v>x</v></c></row>'))).toThrow(/行号越界/)
+  })
+  it('rejects a cell column beyond XFD', () => {
+    expect(() => readWorkbook(storedXlsx('<row r="1"><c r="ZZZZ1"><v>x</v></c></row>'))).toThrow(/列号越界/)
+  })
+  it('keeps resolved headers unique when a natural numbered name already exists', () => {
+    const result = ingestToTable(Buffer.from('序号,序号,序号(2)\n1,2,3\n', 'utf8'), 'dup-header.csv')
+    const columns = result.table?.columns ?? []
+    expect(new Set(columns).size).toBe(columns.length)
   })
 })

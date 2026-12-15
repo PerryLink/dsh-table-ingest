@@ -466,7 +466,7 @@ export function formatOf(filename: string): IngestFormat | undefined {
   const extension = (filename.split('.').pop() ?? '').toLowerCase()
   if (extension === 'docx' || extension === 'docm') return 'docx'
   if (extension === 'xlsx' || extension === 'xlsm') return 'xlsx'
-  if (extension === 'csv') return 'csv'
+  if (extension === 'csv' || extension === 'tsv') return 'csv'
   if (extension === 'json') return 'json'
   if (extension === 'yaml' || extension === 'yml') return 'yaml'
   if (extension === 'txt' || extension === 'md') return 'txt'

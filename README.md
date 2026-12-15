@@ -17,10 +17,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-table-ingest/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-table-ingest?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
@@ -291,7 +291,7 @@ profile patch 覆盖示例：
 ## 排障
 
 - **插件装上了但工具不出现。** 确认 `main` 解析到 `lib/index.mjs`，且 `pnpm run build` 已产出该文件；`main` 写错会让加载器静默跳过该条目。
-- **`dsh plugin add` 以不兼容为由拒绝安装。** 本包 `engines.dsh` 为 `>=0.2.1-0 <0.3.0`，peer 范围覆盖 `0.1.x` 与 `0.2.x`；运行时在其之外可显式豁免。
+- **`dsh plugin add` 以不兼容为由拒绝安装。** 本包 `engines.dsh` 为 `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`，peer 范围覆盖 `0.1.x`、`0.2.x` 与 `0.3.x`（`0.4` 被上界拒绝）；运行时在其之外可显式豁免。
 - **抽出来的表没有表头，或者表头明显选错。** 用 `headerRow` 直接指定（1 基），或调大 `headerScanRows`；`confidence: low` 就是「该有人看一眼」的信号。
 - **下游某条规则没执行。** 读那份报告的 `skipped` 数组——本包只负责喂表，规则执行在下游规则包；表没抽对时下游会报出并不存在的差异，所以先确认 `ok` 与预览。
 - **一份四张表的文档总是要问。** 传 `expectedColumns`，歧义文档会变成确定性选择。
@@ -333,7 +333,7 @@ profile patch 覆盖示例：
 
 | 项目 | 状态 |
 |---|---|
-| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.3.0`；peer 范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`（同时覆盖 0.1.x 与 0.2.x 两条线） |
+| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；peer 范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`（同时覆盖 0.1.x、0.2.x 与 0.3.x 三条线；0.4 被上界拒绝） |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 输入格式 | `.docx`、`.xlsx`、`.xlsm`、`.csv`、`.tsv`；不读 `.doc`（BIFF）、扫描件与 PDF |
@@ -350,7 +350,7 @@ profile patch 覆盖示例：
 ## 开发
 
 ```sh
-pnpm install                                       # node ^22.19 || >=24
+pnpm install                                       # node ^22.19.0 || >=24.0.0
 pnpm run typecheck                                 # tsc --noEmit
 pnpm test                                          # vitest run：契约测试 + 边界语义 + ZIP 上限
 pnpm run build                                     # tsdown -> lib/index.mjs + lib/index.d.mts

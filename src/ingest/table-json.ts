@@ -24,6 +24,8 @@ export interface IngestHint {
   tableIndex?: number | 'auto'
   /** Header row index inside the chosen table; `auto` scores the rows. */
   headerRow?: HeaderMode
+  /** Number of top rows scanned for a header; defaults to 6. */
+  headerScanRows?: number
   /** Force a second header row (two-level header: 技术分 / 技术方案). */
   headerRows?: 1 | 2
   /**
@@ -249,7 +251,7 @@ function scoreHeaderRow(table: DocxTable, index: number): ScoreDetail {
 function isKeyValueGrid(table: DocxTable, index: number): boolean {
   const head = table.rows[index]
   const below = table.rows.slice(index + 1).filter((row) => nonEmpty(row).length > 0)
-  if (head === undefined || below.length < 2) return false
+  if (head === undefined || below.length === 0) return false
   for (let col = 0; col < head.grid.length; col++) {
     if (!numericish(head.grid[col] ?? '')) continue
     const kept = below.filter((row) => (row.grid[col] ?? '').trim() !== '')
@@ -274,7 +276,11 @@ export function detectHeader(table: DocxTable, hint: IngestHint): HeaderChoice {
   }
 
   let best: HeaderChoice | null = null
-  const limit = Math.min(6, table.rows.length)
+  const scanRows =
+    typeof hint.headerScanRows === 'number' && Number.isInteger(hint.headerScanRows) && hint.headerScanRows > 0
+      ? hint.headerScanRows
+      : 6
+  const limit = Math.min(scanRows, table.rows.length)
   for (let index = 0; index < limit; index++) {
     const { score, reasons } = scoreHeaderRow(table, index)
     if (best === null || score > best.score) {
@@ -320,6 +326,7 @@ function joinHeader(parent: string, child: string): string {
 }
 
 function headerNames(table: DocxTable, choice: HeaderChoice, cols: number): string[] {
+  if (choice.synthetic) return Array.from({ length: cols }, (_, index) => `列${index + 1}`)
   const names: string[] = []
   const parentRow = table.rows[choice.index]
   const childRow = choice.rows === 2 ? table.rows[choice.index + 1] : undefined
@@ -360,17 +367,21 @@ function settleNames(raw: string[], synthetic: boolean, warnings: string[], labe
     return `${parent}/${base}`
   })
 
-  const seen = new Map<string, number>()
+  const used = new Set<string>()
   return resolved.map((name, index) => {
     let base = name.trim()
     if (base === '') {
       base = synthetic ? `列${index + 1}` : `未命名列${index + 1}`
       warnings.push(`第 ${index + 1} 列表头为空，暂命名为「${base}」`)
     }
-    const count = seen.get(base) ?? 0
-    seen.set(base, count + 1)
-    if (count === 0) return base
-    const unique = `${base}(${count + 1})`
+    if (!used.has(base)) {
+      used.add(base)
+      return base
+    }
+    let suffix = 2
+    while (used.has(`${base}(${suffix})`)) suffix += 1
+    const unique = `${base}(${suffix})`
+    used.add(unique)
     warnings.push(`表头「${base}」重复，第 ${index + 1} 列改名为「${unique}」`)
     return unique
   })
@@ -382,12 +393,16 @@ function settleNames(raw: string[], synthetic: boolean, warnings: string[], labe
 function dropPhantomColumns(
   gridRows: string[][],
   columns: string[],
+  rawNames: readonly string[],
+  synthetic: boolean,
   warnings: string[],
 ): { gridRows: string[][]; columns: string[] } {
   const width = columns.length
   const keep: number[] = []
   for (let col = 0; col < width; col++) {
-    const used = gridRows.some((row) => !isBlank(row[col] ?? ''))
+    const used =
+      gridRows.some((row) => !isBlank(row[col] ?? '')) ||
+      (!synthetic && !isBlank(rawNames[col] ?? ''))
     if (used) keep.push(col)
   }
   if (keep.length === width) return { gridRows, columns }
@@ -415,12 +430,8 @@ export function tableToJson(table: DocxTable, hint: IngestHint, target: string):
   const choice = detectHeader(table, hint)
   const cols = table.cols
 
-  const names = settleNames(
-    headerNames(table, choice, cols),
-    choice.synthetic || hint.syntheticHeader !== false,
-    warnings,
-    (col) => parentLabel(table, choice, col),
-  )
+  const rawNames = headerNames(table, choice, cols)
+  const names = settleNames(rawNames, choice.synthetic, warnings, (col) => parentLabel(table, choice, col))
   const firstData = choice.index + choice.rows
   const dataRows: DocxRow[] = []
   const sections: SectionRow[] = []
@@ -457,7 +468,7 @@ export function tableToJson(table: DocxTable, hint: IngestHint, target: string):
 
   const gridRows = dataRows.map((row) => row.grid.map((cell) => cell.trim()))
   const columns = [...names]
-  const dropped = dropPhantomColumns(gridRows, columns, warnings)
+  const dropped = dropPhantomColumns(gridRows, columns, rawNames, choice.synthetic, warnings)
 
   const rows = dropped.gridRows.map((values) => {
     const record: Record<string, string> = {}

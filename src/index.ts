@@ -38,9 +38,17 @@ function hintOf(
 ): IngestHint {
   const hint: IngestHint = {}
   if (args.tableIndex !== undefined) hint.tableIndex = args.tableIndex
-  if (args.headerRow !== undefined) hint.headerRow = args.headerRow
+  if (args.headerRow !== undefined) {
+    if (!Number.isInteger(args.headerRow) || args.headerRow < 1) {
+      throw new Error('headerRow 是从 1 开始的表头行号')
+    }
+    hint.headerRow = args.headerRow - 1
+  }
   if ((args.expectedColumns ?? []).length > 0) hint.expectedColumns = args.expectedColumns
   if ((args.captionKeywords ?? []).length > 0) hint.captionKeywords = args.captionKeywords
+  if (typeof config.headerScanRows === 'number' && Number.isInteger(config.headerScanRows) && config.headerScanRows > 0) {
+    hint.headerScanRows = config.headerScanRows
+  }
   hint.previewRows = args.previewRows ?? config.previewRows
   return hint
 }

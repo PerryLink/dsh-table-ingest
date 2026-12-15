@@ -17,10 +17,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-table-ingest/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-table-ingest?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
@@ -289,7 +289,7 @@ No, and no. `rules` in `rules/table-ingest.yaml` is an empty array — this pack
 ## Troubleshooting
 
 - **The plugin installs but the tool never appears.** Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced it; a wrong `main` makes the loader skip the row silently.
-- **`dsh plugin add` rejects the package as incompatible.** `engines.dsh` here is `>=0.2.1-0 <0.3.0`, and the peer range covers `0.1.x` and `0.2.x`; outside it, grant an explicit exemption.
+- **`dsh plugin add` rejects the package as incompatible.** `engines.dsh` here is `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`, and the peer range covers `0.1.x`, `0.2.x` and `0.3.x` (0.4 is rejected by the upper bound); outside it, grant an explicit exemption.
 - **The table came back without a header, or clearly picked the wrong header row.** Name it with `headerRow` (1-based) or raise `headerScanRows`; `confidence: low` is exactly the "a human should look" signal.
 - **A downstream rule did not run.** Read that report's `skipped` array — this package only feeds the table, rules run in the downstream pack; a misread table makes the downstream report differences that do not exist, so check `ok` and the preview first.
 - **A four-table document always ends up asking.** Pass `expectedColumns`; the ambiguity becomes a deterministic choice.
@@ -331,7 +331,7 @@ No, and no. `rules` in `rules/table-ingest.yaml` is an empty array — this pack
 
 | Surface | Status |
 |---|---|
-| Harness | `engines.dsh` is `>=0.2.1-0 <0.3.0`; peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` (covers both the 0.1.x and 0.2.x lines) |
+| Harness | `engines.dsh` is `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` (covers the 0.1.x, 0.2.x and 0.3.x lines; 0.4 is rejected by the upper bound) |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (pure ESM; no native code, no network, no model call) |
 | Input formats | `.docx`, `.xlsx`, `.xlsm`, `.csv`, `.tsv`; no `.doc` (BIFF), no scans, no PDF |
@@ -348,7 +348,7 @@ No, and no. `rules` in `rules/table-ingest.yaml` is an empty array — this pack
 ## Development
 
 ```sh
-pnpm install                                       # node ^22.19 || >=24
+pnpm install                                       # node ^22.19.0 || >=24.0.0
 pnpm run typecheck                                 # tsc --noEmit
 pnpm test                                          # vitest run: contract + boundary semantics + ZIP ceilings
 pnpm run build                                     # tsdown -> lib/index.mjs + lib/index.d.mts

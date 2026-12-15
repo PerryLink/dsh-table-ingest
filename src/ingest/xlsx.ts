@@ -49,6 +49,10 @@ export class XlsxError extends Error {
   }
 }
 
+/** Excel's worksheet limits (rows 1..1048576, columns A..XFD). */
+const MAX_ROWS = 1_048_576
+const MAX_COLS = 16_384
+
 /**
  * Split a spreadsheet cell reference into zero-based row and column indices.
  *
@@ -193,8 +197,18 @@ function readSheetGrid(
   let expectedRow = 0
 
   for (const rowNode of childrenNamed(sheetData, 'row')) {
-    const declared = Number.parseInt(rowNode.attrs.r ?? '', 10)
-    const rowIndex = Number.isFinite(declared) ? declared - 1 : expectedRow
+    let rowIndex: number
+    if (rowNode.attrs.r === undefined) {
+      rowIndex = expectedRow
+    } else {
+      const rawRow = rowNode.attrs.r
+      if (!/^\d+$/u.test(rawRow)) throw new XlsxError(`工作表行号不合法：${rawRow}`)
+      const declared = Number.parseInt(rawRow, 10)
+      if (!Number.isSafeInteger(declared) || declared < 1 || declared > MAX_ROWS) {
+        throw new XlsxError(`工作表行号越界：${rawRow}`)
+      }
+      rowIndex = declared - 1
+    }
     expectedRow = rowIndex + 1
     // A sparse row (r="7" after r="3") still occupies its position: skipping the
     // gap would silently shift every row after it.
@@ -204,6 +218,9 @@ function readSheetGrid(
     for (const cell of childrenNamed(rowNode, 'c')) {
       const reference = cell.attrs.r ?? ''
       const position = reference === '' ? { row: rowIndex, col: cells.length } : cellRef(reference)
+      if (!Number.isSafeInteger(position.col) || position.col < 0 || position.col >= MAX_COLS) {
+        throw new XlsxError(`单元格列号越界：${reference || position.col}`)
+      }
       while (cells.length < position.col) cells.push('')
 
       const type = cell.attrs.t ?? 'n'

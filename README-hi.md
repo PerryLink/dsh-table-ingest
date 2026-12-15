@@ -17,10 +17,10 @@ DeepSeek Harness के लिए संरचना-परिवर्तक: �
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-table-ingest/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-table-ingest?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
@@ -289,7 +289,7 @@ profile patch में बदलाव का उदाहरण:
 ## समस्या निवारण
 
 - **प्लगइन इंस्टॉल हुआ पर टूल दिखता नहीं।** जाँचें कि `main` `lib/index.mjs` पर हल होता है और `pnpm run build` ने उसे बनाया है; गलत `main` पर लोडर उस पंक्ति को चुपचाप छोड़ देता है।
-- **`dsh plugin add` असंगत कहकर मना करता है।** यहाँ `engines.dsh` `>=0.2.1-0 <0.3.0` है, और peer सीमा `0.1.x` तथा `0.2.x` दोनों को समेटती है; उसके बाहर हों तो स्पष्ट छूट दें।
+- **`dsh plugin add` असंगत कहकर मना करता है।** यहाँ `engines.dsh` `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` है, और peer सीमा `0.1.x`, `0.2.x` तथा `0.3.x` को समेटती है (`0.4` ऊपरी सीमा से अस्वीकृत); उसके बाहर हों तो स्पष्ट छूट दें।
 - **तालिका बिना हेडर लौटी, या स्पष्ट रूप से गलत हेडर चुना।** `headerRow` (1 आधार) से बता दें या `headerScanRows` बढ़ाएँ; `confidence: low` ठीक वही «किसी इंसान को देखना चाहिए» संकेत है।
 - **आगे का कोई नियम नहीं चला।** उस रिपोर्ट की `skipped` सरणी पढ़ें — यह पैकेज केवल तालिका देता है, नियम आगे के पैक में चलते हैं; गलत पढ़ी तालिका के कारण आगे की रिपोर्ट ऐसे अंतर बताती है जो हैं ही नहीं, इसलिए पहले `ok` और पूर्वावलोकन देखें।
 - **चार तालिकाओं वाला दस्तावेज़ हर बार पूछता ही है।** `expectedColumns` दें; अस्पष्टता निश्चित चुनाव बन जाती है।
@@ -331,7 +331,7 @@ profile patch में बदलाव का उदाहरण:
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `engines.dsh` `>=0.2.1-0 <0.3.0` है; peer सीमा `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` (0.1.x और 0.2.x दोनों पंक्तियाँ समाहित) |
+| Harness | `engines.dsh` `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` है; peer सीमा `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` (0.1.x, 0.2.x और 0.3.x तीनों पंक्तियाँ समाहित; 0.4 ऊपरी सीमा से अस्वीकृत) |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | सभी (शुद्ध ESM; नेटिव कोड नहीं, नेटवर्क नहीं, मॉडल कॉल नहीं) |
 | इनपुट प्रारूप | `.docx`, `.xlsx`, `.xlsm`, `.csv`, `.tsv`; `.doc` (BIFF) नहीं, स्कैन नहीं, PDF नहीं |
@@ -348,7 +348,7 @@ profile patch में बदलाव का उदाहरण:
 ## डेवलपमेंट
 
 ```sh
-pnpm install                                       # node ^22.19 || >=24
+pnpm install                                       # node ^22.19.0 || >=24.0.0
 pnpm run typecheck                                 # tsc --noEmit
 pnpm test                                          # vitest run: कॉन्ट्रैक्ट + सीमा-अर्थशास्त्र + ZIP सीमाएँ
 pnpm run build                                     # tsdown -> lib/index.mjs + lib/index.d.mts

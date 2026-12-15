@@ -17,10 +17,10 @@ Un conversor estructural para DeepSeek Harness: varias tablas en un mismo Word, 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-table-ingest/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-table-ingest?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-table-ingest/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-table-ingest?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-table-ingest)
@@ -289,7 +289,7 @@ No, y no. `rules` dentro de `rules/table-ingest.yaml` es un arreglo vacío: este
 ## Solución de problemas
 
 - **El plugin se instala pero la herramienta no aparece.** Comprueba que `main` resuelve a `lib/index.mjs` y que `pnpm run build` lo produjo; un `main` incorrecto hace que el cargador omita la fila en silencio.
-- **`dsh plugin add` rechaza el paquete como incompatible.** Aquí `engines.dsh` es `>=0.2.1-0 <0.3.0`, y el rango de peers cubre `0.1.x` y `0.2.x`; fuera de él, concede una exención explícita.
+- **`dsh plugin add` rechaza el paquete como incompatible.** Aquí `engines.dsh` es `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`, y el rango de peers cubre `0.1.x`, `0.2.x` y `0.3.x` (`0.4` queda rechazado por el límite superior); fuera de él, concede una exención explícita.
 - **La tabla volvió sin encabezado, o eligió claramente el encabezado equivocado.** Nómbralo con `headerRow` (base 1) o sube `headerScanRows`; `confidence: low` es exactamente la señal de «alguien debería mirarlo».
 - **Una regla posterior no se ejecutó.** Lee el arreglo `skipped` de ese informe: este paquete solo entrega la tabla, las reglas se ejecutan en el paquete posterior; una tabla mal leída hace que el informe posterior muestre diferencias que no existen, así que revisa primero `ok` y la vista previa.
 - **Un documento de cuatro tablas siempre acaba preguntando.** Pasa `expectedColumns`; la ambigüedad se vuelve una elección determinista.
@@ -331,7 +331,7 @@ No, y no. `rules` dentro de `rules/table-ingest.yaml` es un arreglo vacío: este
 
 | Superficie | Estado |
 |---|---|
-| Harness | `engines.dsh` es `>=0.2.1-0 <0.3.0`; rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` (cubre las líneas 0.1.x y 0.2.x) |
+| Harness | `engines.dsh` es `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` (cubre las líneas 0.1.x, 0.2.x y 0.3.x; 0.4 queda rechazado por el límite superior) |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamadas al modelo) |
 | Formatos de entrada | `.docx`, `.xlsx`, `.xlsm`, `.csv`, `.tsv`; sin `.doc` (BIFF), sin escaneos, sin PDF |
@@ -348,7 +348,7 @@ No, y no. `rules` dentro de `rules/table-ingest.yaml` es un arreglo vacío: este
 ## Desarrollo
 
 ```sh
-pnpm install                                       # node ^22.19 || >=24
+pnpm install                                       # node ^22.19.0 || >=24.0.0
 pnpm run typecheck                                 # tsc --noEmit
 pnpm test                                          # vitest run: contrato + semántica de límites + techos ZIP
 pnpm run build                                     # tsdown -> lib/index.mjs + lib/index.d.mts
