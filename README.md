@@ -6,13 +6,13 @@
 
 # dsh-table-ingest
 
-当前版本 `0.2.14`。
+当前版本 `0.2.15`。
 
 **把 docx、xlsx、csv 转成规则检查器能直接吃的表格 JSON——并且说清它抽的是哪张表、对不对。**
 
 面向 DeepSeek Harness 的结构转换插件：Word 里的多张表、合并单元格、表头之上的标题行，它一次读成列名、行与置信度；抽不出来时它明说，不猜。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
