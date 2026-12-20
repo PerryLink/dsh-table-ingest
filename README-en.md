@@ -6,7 +6,7 @@
 
 # dsh-table-ingest
 
-Current version `0.2.15`.
+Current version `0.2.16`.
 
 **Turn docx, xlsx and csv files into the table JSON a rule checker can consume — and say which table it picked, and whether it is sure.**
 

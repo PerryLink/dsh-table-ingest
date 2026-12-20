@@ -6,7 +6,7 @@
 
 # dsh-table-ingest
 
-Versión actual `0.2.15`.
+Versión actual `0.2.16`.
 
 **Convierte docx, xlsx y csv en el JSON de tabla que un verificador de reglas puede consumir, y dice qué tabla eligió y si está seguro.**
 
