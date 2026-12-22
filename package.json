@@ -30,6 +30,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/*",
     "samples",
     "TROUBLESHOOTING.md",
