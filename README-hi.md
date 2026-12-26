@@ -20,6 +20,13 @@
 dsh plugin --profile <name> add dsh-table-ingest
 ```
 
+### Try this first after install
+
+> 用自带样例抽一次表，告诉我抽到第几张表、几行几列、置信度多少。
+
+*(Bundled sample: `samples/quickstart/input/B-tender-multi-table.docx`)*
+
+
 ### 2. बंडल नमूने के साथ चलाएं
 
 चैट में DeepSeek Harness से पूछें:

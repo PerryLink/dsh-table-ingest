@@ -20,6 +20,13 @@ Converte tabelas `.docx`, `.xlsx`, `.xlsm`, `.csv` e `.tsv` em JSON estruturado 
 dsh plugin --profile <name> add dsh-table-ingest
 ```
 
+### Try this first after install
+
+> 用自带样例抽一次表，告诉我抽到第几张表、几行几列、置信度多少。
+
+*(Bundled sample: `samples/quickstart/input/B-tender-multi-table.docx`)*
+
+
 ### 2. Execute com a amostra incluída
 
 Pergunte ao DeepSeek Harness no chat:
