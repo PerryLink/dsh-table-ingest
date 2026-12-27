@@ -72,7 +72,7 @@ Configure `timeoutMs` (padrão `60000`), `headerScanRows` (padrão `6`) e `previ
 ## Compatibilidade
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Zero dependências em tempo de execução
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` · Zero dependências em tempo de execução
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
