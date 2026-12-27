@@ -8,6 +8,11 @@
 
 ![dsh-table-ingest 工具卡片](docs/assets/dsh-table-ingest-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 用自带样例抽一次表，告诉我抽到第几张表、几行几列、置信度多少。
+
 ## 简介
 
 `dsh-table-ingest` 是 DeepSeek Harness（DSH）生态的通用表格抽取基础插件与库包（同时导出 `dsh-table-ingest/api`）。它无需外部运行时依赖，可直接解析 Word、Excel 与分隔符文本表格，自动处理合并单元格（`w:gridSpan`/`w:vMerge`）、跨页续表与非 UTF-8 编码回退（GB18030），并在多表存在歧义时拒绝静默猜测，确保下游规则检查与审核链路的数据可信度。
@@ -29,6 +34,11 @@ dsh plugin --profile <name> add dsh-table-ingest
 插件将解析自带多表样例 `samples/quickstart/input/B-tender-multi-table.docx`，返回选中表格索引、行列规模、表头置信度以及 Markdown 预览。
 
 ![dsh-table-ingest 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -65,7 +75,7 @@ dsh plugin --profile <name> add dsh-table-ingest
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 零运行时依赖
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
