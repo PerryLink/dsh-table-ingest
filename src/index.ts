@@ -7,6 +7,7 @@ import type { Config as ConfigShape } from './config.ts'
 import { ingestToTable } from './ingest/ingest.ts'
 import type { IngestHint } from './ingest/table-json.ts'
 import { buildView } from './view.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-table-ingest'
 export const inject = ['tools']
@@ -64,9 +65,8 @@ function hintOf(
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  const fiberSignal = fiber?.signal
-  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
+  if (!isFiberLive(ctx)) return () => {}
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   const tool = defineTool({
     name: TOOL_NAME,
     description:
