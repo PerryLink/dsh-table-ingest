@@ -64,8 +64,9 @@ function hintOf(
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
-  if (fiberSignal?.aborted) return () => {}
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
   const tool = defineTool({
     name: TOOL_NAME,
     description:
@@ -119,13 +120,28 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
     async execute(args, exec) {
       if (args.file === undefined || args.file.trim() === '') throw new Error('必须提供 file（文件绝对路径）')
       const path = resolve(args.file)
-      const signals = [fiberSignal, exec.signal].filter((s): s is AbortSignal => s !== undefined)
-      const signal = signals.length > 1 && typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : exec.signal
-      signal.throwIfAborted()
-      const buffer = await readFile(path, { signal })
-      signal.throwIfAborted()
-      const result = ingestToTable(buffer, path, hintOf(args, config))
-      return buildView(result, path, name)
+      const controller = new AbortController()
+      const onFiberAbort = () => controller.abort(fiberSignal?.reason)
+      const onExecAbort = () => controller.abort(exec.signal.reason)
+      if (fiberSignal?.aborted) {
+        controller.abort(fiberSignal.reason)
+      } else if (exec.signal.aborted) {
+        controller.abort(exec.signal.reason)
+      } else {
+        fiberSignal?.addEventListener('abort', onFiberAbort, { once: true })
+        exec.signal.addEventListener('abort', onExecAbort, { once: true })
+      }
+      const signal = controller.signal
+      try {
+        signal.throwIfAborted()
+        const buffer = await readFile(path, { signal })
+        signal.throwIfAborted()
+        const result = ingestToTable(buffer, path, hintOf(args, config))
+        return buildView(result, path, name)
+      } finally {
+        fiberSignal?.removeEventListener('abort', onFiberAbort)
+        exec.signal.removeEventListener('abort', onExecAbort)
+      }
     },
   })
   if (typeof ctx.effect === 'function') {
