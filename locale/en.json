@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Table ingest",
-    "description": "Turn docx, xlsx and csv files into the table JSON a rule checker can consume — and say which table it picked, and whether it is sure."
+    "description": "Turn docx, xlsx and csv files into the table JSON a rule checker can consume — and say which table it picked, and whether it is sure.",
+    "detail": "docs/MARKET-en.md"
   }
 }
